@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Wiki de Eryndor — Grimório Vivo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#07020f;
+  --bg2:#120826;
+  --text:#e9e3ff;
+  --accent:#b45aff;
+  --accent2:#6f2cff;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:radial-gradient(circle at top,var(--bg2),var(--bg));
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+.container{
+  display:flex;
+  min-height:100vh;
+  position:relative;
+  z-index:1;
+}
+
+aside{
+  width:260px;
+  background:linear-gradient(180deg,#14092b,#05010a);
+  padding:18px;
+  box-shadow:0 0 30px rgba(180,90,255,.35);
+}
+
+aside h1{
+  text-align:center;
+  color:var(--accent);
+  text-shadow:0 0 12px var(--accent);
+  margin-bottom:10px;
+}
+
+aside button{
+  width:100%;
+  background:transparent;
+  border:1px solid #2c1552;
+  color:var(--text);
+  padding:10px;
+  margin:6px 0;
+  cursor:pointer;
+  transition:.3s;
+}
+
+aside button:hover{
+  background:rgba(180,90,255,.15);
+  box-shadow:0 0 10px var(--accent);
+}
+
+main{
+  flex:1;
+  padding:32px;
+}
+
+section{
+  display:none;
+  animation:fade .6s ease forwards;
+}
+
+section.active{display:block}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h2{
+  color:var(--accent);
+  text-shadow:0 0 10px var(--accent);
+}
+
+h3{color:#d8c7ff}
+
+p,li{line-height:1.6}
+
+@media(max-width:800px){
+  aside{width:190px}
+}
+</style>
+</head>
+
+<body>
+<canvas id="snow"></canvas>
+
+<div class="container">
+<aside>
+<h1>📖 ERYNDOR</h1>
+<button onclick="show('inicio')">Visão Geral</button>
+<button onclick="show('cosmo')">Cosmologia</button>
+<button onclick="show('registro')">Registro Vivo</button>
+<button onclick="show('atributos')">Atributos (D&D)</button>
+<button onclick="show('classes')">Classes</button>
+<button onclick="show('magia')">Magia</button>
+<button onclick="show('evolucao')">Evolução</button>
+<button onclick="show('racas')">Raças</button>
+<button onclick="show('bestiario')">Bestiário</button>
+<button onclick="show('faccoes')">Facções</button>
+<button onclick="show('dd')">D&D</button>
+</aside>
+
+<main>
+
+<section id="inicio" class="active">
+<h2>🌌 Eryndor — O Mundo que Observa</h2>
+<p>Eryndor é um mundo vivo, onde cada ação significativa deixa marcas permanentes na realidade. Essas marcas são chamadas de <strong>Ecos</strong>. Não são bênçãos nem maldições — são consequências.</p>
+<p>Reinos surgem, caem, se transformam. Monstros evoluem. Heróis são lembrados ou apagados. Tudo é registrado.</p>
+</section>
+
+<section id="cosmo">
+<h2>🜂 Cosmologia de Eryndor</h2>
+<p>No princípio existia o <strong>Silêncio Primordial</strong>, uma ausência absoluta de forma e intenção. Quando o primeiro conflito ocorreu, o silêncio se fragmentou em múltiplos planos.</p>
+<ul>
+<li><strong>Plano Material</strong> — onde mortais vivem e morrem</li>
+<li><strong>Plano Etéreo</strong> — corrente invisível que conecta tudo</li>
+<li><strong>Plano Ecoante</strong> — onde ações são gravadas</li>
+<li><strong>Planos Profundos</strong> — domínios de entidades antigas</li>
+</ul>
+</section>
+
+<section id="registro">
+<h2>📜 O Registro Vivo</h2>
+<p>O Registro Vivo não é um deus, nem uma entidade consciente. É uma propriedade do mundo.</p>
+<p>Quando alguém supera limites reais, o Registro reage, alterando probabilidades, oportunidades e o próprio tecido narrativo.</p>
+</section>
+
+<section id="atributos">
+<h2>🎲 Atributos — Sistema Fiel ao D&D</h2>
+<p>O sistema de atributos segue exatamente o padrão clássico de Dungeons & Dragons.</p>
+<ul>
+<li><strong>Força (STR)</strong> — poder físico, impacto, carga</li>
+<li><strong>Destreza (DEX)</strong> — agilidade, reflexos, precisão</li>
+<li><strong>Constituição (CON)</strong> — resistência, vitalidade</li>
+<li><strong>Inteligência (INT)</strong> — conhecimento, lógica, magia estudada</li>
+<li><strong>Sabedoria (WIS)</strong> — percepção, intuição, vontade</li>
+<li><strong>Carisma (CHA)</strong> — presença, liderança, poder social</li>
+</ul>
+<p>Testes, salvaguardas e modificadores utilizam a tabela padrão de D&D.</p>
+</section>
+
+<section id="classes">
+<h2>⚔️ Classes</h2>
+<p>Todas as classes clássicas podem existir em Eryndor:</p>
+<ul>
+<li>Guerreiro, Bárbaro, Monge</li>
+<li>Mago, Feiticeiro, Bruxo</li>
+<li>Clérigo, Paladino, Druida</li>
+<li>Ladino, Patrulheiro, Bardo</li>
+</ul>
+<p>As classes são vistas como <em>arquétipos de sobrevivência</em>, não como destinos fixos.</p>
+</section>
+
+<section id="magia">
+<h2>✨ Magia</h2>
+<p>A magia é o uso consciente dos Ecos. Existem três formas principais:</p>
+<ul>
+<li><strong>Magia Arcana</strong> — estudo e controle</li>
+<li><strong>Magia Divina</strong> — fé e propósito</li>
+<li><strong>Magia Primal</strong> — instinto e natureza</li>
+</ul>
+</section>
+
+<section id="evolucao">
+<h2>🧬 Evolução</h2>
+<p>Personagens que acumulam Ecos podem sofrer <strong>Despertares</strong>, ganhando títulos, mudanças físicas ou impacto narrativo.</p>
+<p>Isso não altera regras base — altera a forma como o mundo reage.</p>
+</section>
+
+<section id="racas">
+<h2>🧝 Raças</h2>
+<p>Todas as raças clássicas de fantasia existem:</p>
+<ul>
+<li>Humanos, Elfos, Anões, Halflings</li>
+<li>Orcs, Tieflings, Draconatos</li>
+<li>Raças monstruosas jogáveis (a critério do mestre)</li>
+</ul>
+</section>
+
+<section id="bestiario">
+<h2>🐲 Bestiário</h2>
+<p>Monstros evoluem com o mundo. Uma criatura que sobrevive tempo suficiente pode desenvolver inteligência, habilidades únicas e até liderança.</p>
+</section>
+
+<section id="faccoes">
+<h2>⚖️ Facções</h2>
+<ul>
+<li>Ordens Arcanas</li>
+<li>Igrejas dos Ecos</li>
+<li>Ligas Mercantes</li>
+<li>Clãs Monstruosos</li>
+<li>Conselhos Antigos</li>
+</ul>
+</section>
+
+<section id="dd">
+<h2>📚 Dungeons & Dragons</h2>
+<p>Eryndor é totalmente compatível com D&D. Abaixo estão links oficiais para os livros:</p>
+<ul>
+<li><a href="https://dnd.wizards.com/products/rpg_playershandbook" target="_blank">Player's Handbook</a></li>
+<li><a href="https://dnd.wizards.com/products/rpg_dungeonmastersguide" target="_blank">Dungeon Master's Guide</a></li>
+<li><a href="https://dnd.wizards.com/products/rpg_monstermanual" target="_blank">Monster Manual</a></li>
+<li><a href="https://dnd.wizards.com/" target="_blank">Site Oficial D&D</a></li>
+</ul>
+<p>Todos os direitos de D&D pertencem à Wizards of the Coast.</p>
+</section>
+
+</main>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+const canvas=document.getElementById('snow');
+const ctx=canvas.getContext('2d');
+let w,h;
+function resize(){
+  w=canvas.width=window.innerWidth;
+  h=canvas.height=window.innerHeight;
+}
+window.addEventListener('resize',resize);
+resize();
+
+const flakes=[];
+for(let i=0;i<80;i++){
+  flakes.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*3+1,s:Math.random()*1.6+.4});
+}
+
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='rgba(180,90,255,.85)';
+  ctx.shadowColor='#b45aff';
+  ctx.shadowBlur=12;
+  flakes.forEach(f=>{
+    ctx.beginPath();
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    ctx.fill();
+    f.y+=f.s;
+    if(f.y>h){f.y=-5;f.x=Math.random()*w;}
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
